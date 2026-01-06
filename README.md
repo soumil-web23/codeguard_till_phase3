@@ -50,3 +50,18 @@ DB_NAME=postgres
 - Use `POST /scan` to upload a zip.
 - The Worker logs will show the job being processed.
 - Use `GET /jobs/{job_id}` to see the final results.
+
+---
+
+
+**Current Status**:
+- **Phase 1-3 Completed**: API, Database, and Worker are fully integrated.
+- **Worker**: Runs `Trivy` in Docker containers with `network_mode="bridge"`.
+
+** Startup Instructions**:
+1.  Clone this repo.
+2.  Install dependencies: `pip install -r requirements.txt`.
+3.  Set up local DB: `python -m new_project.db.init_db`.
+4.  Run API: `python -m uvicorn new_project.main:app --reload`.
+5.  Run Worker: `python -m new_project.worker.main`.
+
